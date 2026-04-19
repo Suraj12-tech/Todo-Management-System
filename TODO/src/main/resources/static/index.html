@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">&#10003;</span>
+          <h1>TodoApp</h1>
+        </div>
+        <div class="header-stats">
+          <span class="stat" id="stat-total">0 total</span>
+          <span class="stat done" id="stat-done">0 done</span>
+          <span class="stat pending" id="stat-pending">0 pending</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card create-card">
+        <h2>Add a new todo</h2>
+        <div class="input-row">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="What needs to be done?"
+            maxlength="200"
+          />
+          <button type="button" class="btn btn-primary" id="add-btn" onclick="createTodo()">Add</button>
+        </div>
+        <div id="create-error" class="error-msg hidden"></div>
+      </section>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all" onclick="setFilter('all')">All</button>
+        <button type="button" class="filter-btn" data-filter="pending" onclick="setFilter('pending')">Pending</button>
+        <button type="button" class="filter-btn" data-filter="done" onclick="setFilter('done')">Completed</button>
+        <button type="button" class="btn btn-danger-outline" id="delete-all-btn" onclick="confirmDeleteAll()">Delete All</button>
+      </div>
+
+      <div id="toast" class="toast hidden"></div>
+
+      <div id="todo-list" class="todo-list">
+        <div class="loading-state" id="loading">
+          <div class="spinner"></div>
+          <p>Loading todos...</p>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">&#128221;</div>
+        <p class="empty-title">No todos here</p>
+        <p class="empty-sub">Add one above to get started.</p>
+      </div>
+    </main>
+
+    <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <h3 id="modal-title">Are you sure?</h3>
+        <p id="modal-body">This action cannot be undone.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="button" class="btn btn-danger" id="modal-confirm-btn" onclick="confirmModalAction()">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
